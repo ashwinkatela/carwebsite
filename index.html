@@ -1,0 +1,1483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Motors | Luxury Cars</title>
+
+    <style>
+
+        /* Global CSS */
+
+        :root {
+            --gold: #d4af37;
+            --black: #0b0b0b;
+            --dark: #151515;
+            --white: #ffffff;
+            --gray: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: black;
+        }
+
+        /* Navigation Bar */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--gold);
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 28px;
+        }
+
+        nav a {
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: var(--gold);
+            color: black;
+            border: 1px solid var(--gold);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 60px 8%;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0, 0, 0, 0.95),
+                    rgba(0, 0, 0, 0.25)
+                ),
+                url('https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1920&q=85');
+
+            background-position: center;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            animation: fadeUp 1.2s ease;
+        }
+
+        .subtitle {
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 7vw, 95px);
+            font-weight: 800;
+            line-height: 1.05;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            color: #dddddd;
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 550px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Brand Section */
+
+        .brands {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 40px 7%;
+            background: #111;
+            border-bottom: 1px solid #292929;
+        }
+
+        .brands span {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #777;
+            transition: 0.3s;
+        }
+
+        .brands span:hover {
+            color: var(--gold);
+        }
+
+        /* Common Section */
+
+        section {
+            padding: 85px 7%;
+            scroll-margin-top: 100px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(30px, 4vw, 48px);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2 span {
+            color: var(--gold);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .line {
+            width: 65px;
+            height: 3px;
+            background: var(--gold);
+            margin: 20px auto;
+        }
+
+        /* Car Collection */
+
+        .car-container {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .car-card {
+            background: var(--dark);
+            border: 1px solid #292929;
+            overflow: hidden;
+            position: relative;
+            transition: 0.4s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px #d4af3715;
+        }
+
+        .car-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .car-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold);
+            color: black;
+            padding: 7px 13px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .car-info {
+            padding: 25px;
+        }
+
+        .car-brand {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .car-info h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .specifications {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 18px 0;
+            margin-bottom: 20px;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+
+        .spec {
+            text-align: center;
+        }
+
+        .spec strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .spec small {
+            color: var(--gray);
+            font-size: 11px;
+        }
+
+        .car-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .price {
+            color: var(--gold);
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .car-bottom .btn {
+            padding: 11px 16px;
+            font-size: 12px;
+        }
+
+        /* About Section */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            background: #111;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border: 1px solid #444;
+        }
+
+        .about-content h2 {
+            font-size: clamp(30px, 4vw, 48px);
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .about-content h2 span {
+            color: var(--gold);
+        }
+
+        .about-content p {
+            color: var(--gray);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        /* Statistics */
+
+        .stats {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            text-align: center;
+            padding: 55px 7%;
+            background: #191919;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+
+        .stat h2 {
+            color: var(--gold);
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .stat p {
+            color: var(--gray);
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        /* Services */
+
+        .service-container {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .service {
+            background: var(--dark);
+            border: 1px solid #333;
+            padding: 35px 25px;
+            transition: 0.3s;
+        }
+
+        .service:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .service-number {
+            color: var(--gold);
+            font-size: 35px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .service h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .service p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Test Drive Banner */
+
+        .banner {
+            text-align: center;
+            padding: 110px 7%;
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.7),
+                    rgba(0, 0, 0, 0.8)
+                ),
+                url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=85');
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .banner h2 {
+            font-size: clamp(35px, 5vw, 60px);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .banner p {
+            color: #ddd;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        /* Contact Form */
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .contact-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .contact-detail {
+            padding: 20px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .contact-detail h4 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .contact-detail p {
+            margin: 0;
+        }
+
+        form {
+            padding: 35px;
+            background: var(--dark);
+            border: 1px solid #333;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #dddddd;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            background: #0b0b0b;
+            color: white;
+            border: 1px solid #444;
+            outline: none;
+            font-size: 15px;
+            color-scheme: dark;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        form .btn {
+            width: 100%;
+        }
+
+        .form-note {
+            color: var(--gray);
+            font-size: 12px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #080808;
+            border-top: 1px solid #333;
+            padding: 60px 7% 25px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 35px;
+        }
+
+        footer h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        footer p,
+        footer a {
+            color: var(--gray);
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            border-top: 1px solid #333;
+            text-align: center;
+            padding-top: 25px;
+            margin-top: 40px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* Scrollbar */
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 768px) {
+
+            header {
+                justify-content: center;
+                position: relative;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .hero {
+                min-height: 75vh;
+                padding: 40px 6%;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            section {
+                padding: 55px 5%;
+            }
+
+            .about,
+            .contact-container,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+
+            .form-grid {
+                gap: 0;
+            }
+
+            form {
+                padding: 22px;
+            }
+
+            .brands span {
+                font-size: 15px;
+            }
+
+            .car-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+
+        <a href="#home" class="logo">
+            ELITE<span>MOTORS</span>
+        </a>
+
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#collection">COLLECTION</a>
+            <a href="#about">ABOUT</a>
+            <a href="#services">SERVICES</a>
+            <a href="#contact" class="btn">CONTACT US</a>
+        </nav>
+
+    </header>
+
+    <!-- Hero Section -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="subtitle">
+                Beyond Ordinary
+            </div>
+
+            <h1>
+                Drive The
+                <span>Extraordinary.</span>
+            </h1>
+
+            <p>
+                Discover the ultimate collection of luxury
+                automobiles. Experience exceptional performance,
+                timeless design and uncompromising craftsmanship.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#collection" class="btn">
+                    EXPLORE COLLECTION
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    BOOK TEST DRIVE
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Luxury Brands -->
+
+    <div class="brands">
+        <span>LAMBORGHINI</span>
+        <span>FERRARI</span>
+        <span>PORSCHE</span>
+        <span>BMW</span>
+        <span>MERCEDES</span>
+        <span>ROLLS-ROYCE</span>
+    </div>
+
+    <!-- Car Collection -->
+
+    <section id="collection">
+
+        <div class="section-title">
+
+            <div class="subtitle">Premium Automobiles</div>
+
+            <h2>Exclusive <span>Collection</span></h2>
+
+            <div class="line"></div>
+
+            <p>
+                Explore our selection of iconic luxury
+                and high-performance automobiles.
+            </p>
+
+        </div>
+
+        <div class="car-container">
+
+            <!-- Lamborghini -->
+
+            <div class="car-card">
+
+                <span class="tag">FEATURED</span>
+
+                <div class="car-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=800&q=80"
+                        alt="Lamborghini sports car"
+                        loading="lazy">
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-brand">Lamborghini</div>
+
+                    <h3>Aventador SVJ</h3>
+
+                    <div class="specifications">
+
+                        <div class="spec">
+                            <strong>770 CV</strong>
+                            <small>POWER</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>350+ km/h</strong>
+                            <small>TOP SPEED</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>2.8 sec</strong>
+                            <small>0-100 KM/H</small>
+                        </div>
+
+                    </div>
+
+                    <div class="car-bottom">
+                        <div class="price">₹5.50 Cr</div>
+                        <a href="#contact" class="btn">
+                            ENQUIRE
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Ferrari -->
+
+            <div class="car-card">
+
+                <span class="tag">SPORTS</span>
+
+                <div class="car-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=800&q=80"
+                        alt="Ferrari sports car"
+                        loading="lazy">
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-brand">Ferrari</div>
+
+                    <h3>488 GTB</h3>
+
+                    <div class="specifications">
+
+                        <div class="spec">
+                            <strong>670 CV</strong>
+                            <small>POWER</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>330 km/h</strong>
+                            <small>TOP SPEED</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>3.0 sec</strong>
+                            <small>0-100 KM/H</small>
+                        </div>
+
+                    </div>
+
+                    <div class="car-bottom">
+                        <div class="price">₹3.88 Cr</div>
+                        <a href="#contact" class="btn">
+                            ENQUIRE
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Porsche -->
+
+            <div class="car-card">
+
+                <span class="tag">PERFORMANCE</span>
+
+                <div class="car-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+                        alt="Porsche sports car"
+                        loading="lazy">
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-brand">Porsche</div>
+
+                    <h3>911 GT3</h3>
+
+                    <div class="specifications">
+
+                        <div class="spec">
+                            <strong>510 PS</strong>
+                            <small>POWER</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>318 km/h</strong>
+                            <small>TOP SPEED</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>3.4 sec</strong>
+                            <small>0-100 KM/H</small>
+                        </div>
+
+                    </div>
+
+                    <div class="car-bottom">
+                        <div class="price">₹2.75 Cr</div>
+                        <a href="#contact" class="btn">
+                            ENQUIRE
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BMW -->
+
+            <div class="car-card">
+
+                <span class="tag">PREMIUM</span>
+
+                <div class="car-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
+                        alt="BMW luxury car"
+                        loading="lazy">
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-brand">BMW</div>
+
+                    <h3>M4 Competition</h3>
+
+                    <div class="specifications">
+
+                        <div class="spec">
+                            <strong>510 PS</strong>
+                            <small>POWER</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>250 km/h</strong>
+                            <small>TOP SPEED</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>3.9 sec</strong>
+                            <small>0-100 KM/H</small>
+                        </div>
+
+                    </div>
+
+                    <div class="car-bottom">
+                        <div class="price">₹1.53 Cr</div>
+                        <a href="#contact" class="btn">
+                            ENQUIRE
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Mercedes -->
+
+            <div class="car-card">
+
+                <span class="tag">LUXURY</span>
+
+                <div class="car-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80"
+                        alt="Mercedes-Benz luxury car"
+                        loading="lazy">
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-brand">Mercedes-Benz</div>
+
+                    <h3>AMG GT R</h3>
+
+                    <div class="specifications">
+
+                        <div class="spec">
+                            <strong>585 PS</strong>
+                            <small>POWER</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>318 km/h</strong>
+                            <small>TOP SPEED</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>3.6 sec</strong>
+                            <small>0-100 KM/H</small>
+                        </div>
+
+                    </div>
+
+                    <div class="car-bottom">
+                        <div class="price">₹2.64 Cr</div>
+                        <a href="#contact" class="btn">
+                            ENQUIRE
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Audi -->
+
+            <div class="car-card">
+
+                <span class="tag">EXCLUSIVE</span>
+
+                <div class="car-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80"
+                        alt="Audi luxury sports car"
+                        loading="lazy">
+                </div>
+
+                <div class="car-info">
+
+                    <div class="car-brand">Audi</div>
+
+                    <h3>R8 V10 Performance</h3>
+
+                    <div class="specifications">
+
+                        <div class="spec">
+                            <strong>620 PS</strong>
+                            <small>POWER</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>331 km/h</strong>
+                            <small>TOP SPEED</small>
+                        </div>
+
+                        <div class="spec">
+                            <strong>3.1 sec</strong>
+                            <small>0-100 KM/H</small>
+                        </div>
+
+                    </div>
+
+                    <div class="car-bottom">
+                        <div class="price">₹2.72 Cr</div>
+                        <a href="#contact" class="btn">
+                            ENQUIRE
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About Us -->
+
+    <section class="about" id="about">
+
+        <div class="about-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=80"
+                alt="Luxury automobile"
+                loading="lazy">
+
+        </div>
+
+        <div class="about-content">
+
+            <div class="subtitle">Our Philosophy</div>
+
+            <h2>
+                More Than Cars.
+                <span>A Lifestyle.</span>
+            </h2>
+
+            <p>
+                Elite Motors represents the perfect combination
+                of automotive excellence, sophisticated design
+                and extraordinary driving experiences.
+            </p>
+
+            <p>
+                Our collection brings together some of the most
+                desirable automobiles in the world, from powerful
+                supercars to refined luxury vehicles.
+            </p>
+
+            <p>
+                Discover a new standard of automotive luxury
+                with personalized assistance and exceptional
+                attention to detail.
+            </p>
+
+            <a href="#collection" class="btn">
+                DISCOVER OUR CARS
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <h2>6</h2>
+            <p>Featured Cars</p>
+        </div>
+
+        <div class="stat">
+            <h2>6</h2>
+            <p>Luxury Brands</p>
+        </div>
+
+        <div class="stat">
+            <h2>4</h2>
+            <p>Premium Services</p>
+        </div>
+
+        <div class="stat">
+            <h2>100%</h2>
+            <p>Passion for Cars</p>
+        </div>
+
+    </div>
+
+    <!-- Services -->
+
+    <section id="services">
+
+        <div class="section-title">
+
+            <div class="subtitle">The Elite Experience</div>
+
+            <h2>Premium <span>Services</span></h2>
+
+            <div class="line"></div>
+
+            <p>
+                Exceptional service for every stage
+                of your automotive journey.
+            </p>
+
+        </div>
+
+        <div class="service-container">
+
+            <div class="service">
+
+                <div class="service-number">01</div>
+
+                <h3>Luxury Car Sales</h3>
+
+                <p>
+                    Discover premium automobiles from
+                    internationally recognized luxury brands.
+                </p>
+
+            </div>
+
+            <div class="service">
+
+                <div class="service-number">02</div>
+
+                <h3>Private Test Drive</h3>
+
+                <p>
+                    Experience exceptional automotive
+                    performance with a personalized test drive.
+                </p>
+
+            </div>
+
+            <div class="service">
+
+                <div class="service-number">03</div>
+
+                <h3>Car Maintenance</h3>
+
+                <p>
+                    Professional maintenance and care
+                    designed for high-performance vehicles.
+                </p>
+
+            </div>
+
+            <div class="service">
+
+                <div class="service-number">04</div>
+
+                <h3>Car Customization</h3>
+
+                <p>
+                    Explore personalized interiors,
+                    exterior styling and premium accessories.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Test Drive Banner -->
+
+    <section class="banner">
+
+        <div class="subtitle">Feel The Difference</div>
+
+        <h2>Power Meets Perfection</h2>
+
+        <p>
+            Your dream car is waiting.
+            Experience the extraordinary.
+        </p>
+
+        <a href="#contact" class="btn">
+            SCHEDULE A TEST DRIVE
+        </a>
+
+    </section>
+
+    <!-- Contact Section -->
+
+    <section id="contact">
+
+        <div class="section-title">
+
+            <div class="subtitle">Get In Touch</div>
+
+            <h2>Contact <span>Us</span></h2>
+
+            <div class="line"></div>
+
+            <p>
+                Take the first step toward your dream car.
+            </p>
+
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+
+                <h3>Elite Motors Showroom</h3>
+
+                <p>
+                    Connect with our team to learn more
+                    about our luxury car collection and
+                    premium automotive services.
+                </p>
+
+                <div class="contact-detail">
+                    <h4>Location</h4>
+                    <p>Mumbai, Maharashtra, India</p>
+                </div>
+
+                <div class="contact-detail">
+                    <h4>Email Address</h4>
+                    <p>sales@example.com</p>
+                </div>
+
+                <div class="contact-detail">
+                    <h4>Opening Hours</h4>
+                    <p>Monday - Saturday</p>
+                    <p>10:00 AM - 7:00 PM</p>
+                </div>
+
+            </div>
+
+            <form>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="name">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your name"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter phone number"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="car">Select Car</label>
+
+                        <select id="car" required>
+
+                            <option value="">Choose your car</option>
+
+                            <option>Lamborghini Aventador</option>
+                            <option>Ferrari 488 GTB</option>
+                            <option>Porsche 911 GT3</option>
+                            <option>BMW M4 Competition</option>
+                            <option>Mercedes AMG GT R</option>
+                            <option>Audi R8</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="date">Preferred Date</label>
+
+                        <input type="date" id="date" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="service">Select Service</label>
+
+                        <select id="service" required>
+
+                            <option value="">Choose service</option>
+                            <option>Purchase Car</option>
+                            <option>Book Test Drive</option>
+                            <option>Car Maintenance</option>
+                            <option>Customization</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="message">Your Message</label>
+
+                    <textarea
+                        id="message"
+                        rows="5"
+                        placeholder="Tell us your requirements"></textarea>
+
+                </div>
+
+                <button type="submit" class="btn">
+                    SUBMIT ENQUIRY
+                </button>
+
+                <p class="form-note">
+                    Demonstration form. No enquiry is sent.
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div>
+
+                <h3>ELITE MOTORS</h3>
+
+                <p>
+                    Performance. Luxury. Perfection.
+                    Discover the extraordinary world
+                    of premium automobiles.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <p><a href="#home">Home</a></p>
+                <p><a href="#collection">Car Collection</a></p>
+                <p><a href="#about">About Us</a></p>
+                <p><a href="#services">Services</a></p>
+                <p><a href="#contact">Contact Us</a></p>
+
+            </div>
+
+            <div>
+
+                <h3>Luxury Brands</h3>
+
+                <p>Lamborghini</p>
+                <p>Ferrari</p>
+                <p>Porsche</p>
+                <p>BMW</p>
+                <p>Mercedes-Benz</p>
+                <p>Audi</p>
+
+            </div>
+
+            <div>
+
+                <h3>Contact Information</h3>
+
+                <p>Mumbai, India</p>
+                <p>sales@example.com</p>
+                <p>Monday - Saturday</p>
+                <p>10:00 AM - 7:00 PM</p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 Elite Motors.
+            All Rights Reserved. | Luxury Car Website
+        </div>
+
+    </footer>
+
+</body>
+</html>
